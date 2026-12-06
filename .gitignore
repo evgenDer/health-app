@@ -1,0 +1,36 @@
+# real data and secrets: never commit
+data/
+models/
+*.env
+.env*
+!.env.example
+token.json
+credentials*.json
+*.key
+*.pem
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# local databases and outputs
+*.duckdb
+*.duckdb.wal
+evals/reports/*.json
+!evals/reports/.gitkeep
+
+# mobile
+mobile/node_modules/
+mobile/.expo/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/
+
+# local Claude Code notes (planning lives in ../health-app-docs)
+CLAUDE.local.md
