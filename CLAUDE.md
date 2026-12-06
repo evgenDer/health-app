@@ -3,7 +3,9 @@
 A personal health-and-work app: Python core and API, Expo app, Postgres. This file holds the rules for building it. Planning, designs and learning material live outside the repo (see `CLAUDE.local.md`, not committed).
 
 ## Git
-- One milestone = one branch = one PR into `main`. Never push to `main` directly. Never merge, push, publish or deploy to production without asking me.
+- One feature = one branch = one PR into `main`. Never push to `main` directly. Never merge, push, publish or deploy to production without asking me.
+- Branch names describe the feature: kebab-case, milestone prefix, then what the branch adds, e.g. `m1-onboarding-screens`, `m1-apple-health-import`. Not `m1-data-in`, `feature-1`, `fix` or `wip`. Setup and tooling work that belongs to no feature says what it sets up, e.g. `local-env`.
+- A branch holds only its feature: setup, tooling or another feature's changes go on their own branch.
 
 ## Stack and commands
 - Python 3.12, uv, pytest. Install: `uv sync`. Tests: `uv run pytest -q`. Lint: `uv run ruff check .`
