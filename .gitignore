@@ -9,13 +9,19 @@ credentials*.json
 *.key
 *.pem
 
-# python
+# python libraries and build output
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
+venv/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 *.egg-info/
+build/
+dist/
 
 # local databases and outputs
 *.duckdb
@@ -23,9 +29,18 @@ __pycache__/
 evals/reports/*.json
 !evals/reports/.gitkeep
 
-# mobile
-mobile/node_modules/
-mobile/.expo/
+# node libraries and Expo build output (any folder)
+node_modules/
+.expo/
+web-build/
+npm-debug.log*
+yarn-error.log*
+
+# docker: local overrides and volume data (Dockerfiles and docker-compose.yml stay committed)
+docker-compose.override.yml
+compose.override.yml
+docker/**/data/
+*.log
 
 # os / editors
 .DS_Store
