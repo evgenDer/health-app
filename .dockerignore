@@ -1,0 +1,16 @@
+# Keep real data, secrets and local junk out of every image
+data/
+models/
+.env
+.env.*
+token.json
+credentials*.json
+*.key
+*.pem
+.git/
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+mobile/
+evals/reports/

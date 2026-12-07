@@ -1,0 +1,43 @@
+# Local stack. Ports bind to 127.0.0.1 only: nothing is reachable from the network.
+#   make up   -> db + api + web, all in Docker
+#   make dev  -> db in Docker, api and Expo on the Mac (fastest reload, works with Expo Go on the phone)
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    env_file: .env
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      # inside the compose network Postgres is called `db`, not localhost
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    command: uvicorn healthapp.api.app:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/src
+    volumes: ["./src:/app/src"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build: ./mobile
+    environment:
+      EXPO_PUBLIC_API_URL: http://localhost:8000
+      BROWSER: none # no browser inside the container; open localhost:8081 on the Mac
+    volumes:
+      - ./mobile:/app
+      - /app/node_modules # keep the image's Linux node_modules, not the Mac one
+    ports: ["127.0.0.1:8081:8081"]
+    tty: true
+    depends_on: [api]
+
+volumes:
+  pgdata:
