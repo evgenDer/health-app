@@ -13,14 +13,14 @@ import { AreasProvider } from '../onboarding/AreasContext';
 import { colors } from '../theme';
 
 export default function RootLayout() {
-  const [loaded] = useFonts({
+  const [loaded, error] = useFonts({
     Fredoka_600SemiBold,
     Nunito_500Medium,
     Nunito_600SemiBold,
     Nunito_700Bold,
     Nunito_800ExtraBold,
   });
-  if (!loaded) return null;
+  if (!loaded && !error) return null; // on a font error, fall back to system fonts
 
   return (
     <AreasProvider>

@@ -36,6 +36,8 @@ export function PeachCard({ content }: { content: HomeContent }) {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Why Peach feels this way"
+        accessibilityState={{ disabled: true }}
+        disabled
         style={[styles.pose, { width: POSE, height: POSE }]}
       >
         <Image
@@ -58,7 +60,7 @@ export function PeachCard({ content }: { content: HomeContent }) {
         >
           <Text style={styles.primaryText}>{content.action.label}</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel="Chat with Peach" style={styles.round}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Chat with Peach" accessibilityState={{ disabled: true }} disabled style={styles.round}>
           <Icon name="chat" color={colors.brown} />
         </Pressable>
       </View>
@@ -150,7 +152,7 @@ export function ListCardView({ list }: { list: ListCard }) {
         <Text style={styles.listTitle}>{list.title}</Text>
         <View style={styles.feelings}>
           {list.options.map((o) => (
-            <Pressable key={o} accessibilityRole="button" style={styles.chip}>
+            <Pressable key={o} accessibilityRole="button" accessibilityState={{ disabled: true }} disabled style={styles.chip}>
               <Text style={styles.chipText}>{o}</Text>
             </Pressable>
           ))}
@@ -183,6 +185,8 @@ export function ListCardView({ list }: { list: ListCard }) {
               {r.trailing?.type === 'chip' && (
                 <Pressable
                   accessibilityRole="button"
+                  accessibilityState={{ disabled: !r.trailing.href }}
+                  disabled={!r.trailing.href}
                   onPress={() => go(r.trailing?.type === 'chip' ? r.trailing.href : undefined)}
                   style={styles.chip}
                 >
@@ -214,7 +218,15 @@ export function BottomBar({ active = 'home' }: { active?: string }) {
             <Text style={styles.tabOnText}>{t.label}</Text>
           </View>
         ) : (
-          <Pressable key={t.key} accessibilityRole="tab" accessibilityLabel={t.label} onPress={() => go(t.href)} style={styles.tab}>
+          <Pressable
+            key={t.key}
+            accessibilityRole="tab"
+            accessibilityLabel={t.label}
+            accessibilityState={{ disabled: !t.href }}
+            disabled={!t.href}
+            onPress={() => go(t.href)}
+            style={styles.tab}
+          >
             <Icon name={t.icon} size={20} color={colors.body} />
           </Pressable>
         ),

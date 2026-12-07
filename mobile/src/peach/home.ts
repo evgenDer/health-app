@@ -83,7 +83,7 @@ export const HOME: Record<MoodKey, HomeContent> = {
     mood: 'happy',
     greeting: 'Good evening',
     headline: 'Best sleep this week — 7h 12m!',
-    support: '48 min above your usual (last 14 nights).',
+    support: '48 min above your usual (95% interval 30–66 min, last 14 nights).',
     action: { label: 'Plan a walk' },
     tiles: [
       { kind: 'sleep', value: '7h 12m', bars: [...SLEEP_WEEK, 22], note: 'Best this week' },
@@ -117,7 +117,7 @@ export const HOME: Record<MoodKey, HomeContent> = {
     mood: 'sleepy',
     greeting: 'Easy does it',
     headline: 'Short night — only 5h 10m.',
-    support: '1h 40m under your usual (last 14 nights).',
+    support: '1h 40m under your usual (95% interval 1h 15m–2h 05m, last 14 nights).',
     action: { label: 'Plan a nap' },
     tiles: [
       { kind: 'sleep', value: '5h 10m', bars: [...SLEEP_WEEK, 4], note: '1h 40m under your usual' },
@@ -125,13 +125,12 @@ export const HOME: Record<MoodKey, HomeContent> = {
     ],
     list: {
       kind: 'rows',
-      title: 'Ideas for tonight, from your data',
+      title: 'From your data',
       rows: [
         {
           icon: 'coffee',
-          title: 'Coffee after 14:00',
-          sub: 'Those nights: 40 min less sleep · n = 12',
-          trailing: { type: 'chip', label: 'Remind me' },
+          title: 'Nights after coffee past 14:00',
+          sub: '40 min less sleep (95% interval 15–65 min) · n = 12',
         },
         {
           icon: 'moon',
@@ -176,9 +175,10 @@ export function greetingLine(greeting: string, name?: string): string {
   return name ? `${greeting}, ${name}` : greeting;
 }
 
-/** Position 0..1 of a value on a track that shows the usual range in the middle half. */
+/** Position 0..1 of a value on a track that shows the usual range in the middle third. */
 export function trackPosition(value: number, usual: [number, number]): number {
   const [lo, hi] = usual;
+  if (hi <= lo) return 0.5;
   const span = hi - lo;
   const min = lo - span;
   const max = hi + span;

@@ -40,4 +40,5 @@ test('track position puts the usual range in the middle third and clamps', () =>
   expect(trackPosition(55, [45, 55])).toBeCloseTo(2 / 3);
   expect(trackPosition(0, [45, 55])).toBe(0);
   expect(trackPosition(999, [45, 55])).toBe(1);
+  expect(trackPosition(50, [50, 50])).toBe(0.5);
 });

@@ -47,7 +47,7 @@ export default function HealthData() {
 
       <SafeAreaView edges={['bottom']} style={styles.footer}>
         <PrimaryButton label="Import export.xml" disabled />
-        <Text style={styles.note}>Turns on once the Apple Health parser exists (F1, Day 2).</Text>
+        <Text style={styles.note}>Coming soon.</Text>
       </SafeAreaView>
     </View>
   );
