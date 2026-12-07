@@ -22,7 +22,7 @@ trap 'git worktree remove --force "$tmp/wt" >/dev/null 2>&1 || true; rm -rf "$tm
 git worktree add -q --detach "$tmp/wt" "$sha"
 cd "$tmp/wt"
 
-review=$(claude -p "Review the change \`git diff origin/$base...HEAD\` (PR #$pr). Look for real bugs: wrong logic, crashes, edge cases, removed guards, broken callers. Also flag clear breaks of the rules in CLAUDE.md, quoting the rule. Skip style preferences. Never open, read or quote files in data/, models/, *.env or token.json, and never write health values. Reply with only a Markdown list of findings, most severe first, each as: **file:line** - problem - fix. If there are none, reply exactly: No issues found." \
+review=$(claude -p "Review the change \`git diff origin/$base...HEAD\` (PR #$pr). Look for real bugs: wrong logic, crashes, edge cases, removed guards, broken callers. Also flag clear breaks of the rules in CLAUDE.md, quoting the rule. Skip style preferences. Never open, read or quote files in data/, models/, *.env or token.json, and never write health values. Reply with only a Markdown list of findings, most severe first, each as: **file:line** - problem - fix, where line is the line number in the file at HEAD, not in the diff. If there are none, reply exactly: No issues found." \
   --permission-mode default \
   --allowedTools "Bash(git diff:*)" "Bash(git log:*)" "Bash(git show:*)" Read Grep Glob </dev/null)
 
