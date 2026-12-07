@@ -24,10 +24,20 @@ export type Tile =
   | { kind: 'restingHr'; value: string; unit: string; note: string; bars: number[] }
   | { kind: 'empty'; title: string; note: string };
 
+// Every insight carries n, period, effect with interval, data quality and alternatives (CLAUDE.md).
+export type Insight = {
+  effect: string; // with its interval
+  n: number;
+  period: string;
+  quality: 'good' | 'fair' | 'poor';
+  alternatives: string;
+};
+
 export type Row = {
   icon: 'steps' | 'coffee' | 'moon' | 'import' | 'bell' | 'areas';
   title: string;
   sub: string;
+  insight?: Insight;
   trailing?: { type: 'check' } | { type: 'chip'; label: string; href?: Action['href'] };
 };
 
@@ -130,12 +140,26 @@ export const HOME: Record<MoodKey, HomeContent> = {
         {
           icon: 'coffee',
           title: 'Nights after coffee past 14:00',
-          sub: '40 min less sleep (95% interval 15–65 min) · n = 12',
+          sub: 'Compared with nights without',
+          insight: {
+            effect: '40 min less sleep (95% interval 15–65 min)',
+            n: 12,
+            period: 'last 90 days',
+            quality: 'fair',
+            alternatives: 'late training, a stressful day',
+          },
         },
         {
           icon: 'moon',
           title: 'Lights out by 22:30',
-          sub: 'Your 8 h nights started before 22:45 · n = 18',
+          sub: 'Your 8 h nights started before 22:45',
+          insight: {
+            effect: '35 min more sleep (95% interval 20–50 min)',
+            n: 18,
+            period: 'last 90 days',
+            quality: 'good',
+            alternatives: 'weekends, a later alarm',
+          },
           trailing: { type: 'chip', label: 'Remind me' },
         },
       ],
@@ -168,6 +192,11 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 /** "Saturday · 5 Dec", in the device's local time. */
 export function dateLine(d: Date): string {
   return `${WEEKDAYS[d.getDay()]} · ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+}
+
+/** The two small lines under an insight row. */
+export function insightLines(i: Insight): [string, string] {
+  return [`${i.effect} · n = ${i.n} · ${i.period}`, `Data quality: ${i.quality} · Could also be: ${i.alternatives}`];
 }
 
 /** "Good evening, Alex", or just "Good evening" without a name. */

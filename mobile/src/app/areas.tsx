@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { PageDots, PrimaryButton, TextButton } from '../components/ui';
+import { goBack, PageDots, PrimaryButton, TextButton } from '../components/ui';
 import { useAreas } from '../onboarding/AreasContext';
 import { AREAS, continueLabel } from '../onboarding/content';
 import { colors, fonts, radius } from '../theme';
@@ -13,7 +13,7 @@ export default function Areas() {
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.topRow}>
-        <TextButton label="‹ Back" onPress={() => router.back()} />
+        <TextButton label="‹ Back" onPress={goBack} />
         <PageDots active={1} />
         <TextButton label="Skip" onPress={() => router.push('/health-data')} />
       </View>

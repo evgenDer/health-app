@@ -1,4 +1,4 @@
-import { dateLine, greetingLine, HOME, MOOD_LABEL, MOOD_ORDER, trackPosition } from '../home';
+import { dateLine, greetingLine, HOME, insightLines, MOOD_LABEL, MOOD_ORDER, trackPosition } from '../home';
 
 test('date line matches the design', () => {
   expect(dateLine(new Date(2026, 11, 5))).toBe('Saturday · 5 Dec');
@@ -41,4 +41,25 @@ test('track position puts the usual range in the middle third and clamps', () =>
   expect(trackPosition(0, [45, 55])).toBe(0);
   expect(trackPosition(999, [45, 55])).toBe(1);
   expect(trackPosition(50, [50, 50])).toBe(0.5);
+});
+
+test('sleepy ideas are insights with every required field', () => {
+  const list = HOME.sleepy.list;
+  if (list.kind !== 'rows') throw new Error('expected rows');
+  for (const r of list.rows) {
+    expect(r.insight).toBeDefined();
+    const i = r.insight!;
+    expect(i.effect).toMatch(/interval/);
+    expect(i.n).toBeGreaterThan(0);
+    expect(i.period && i.quality && i.alternatives).toBeTruthy();
+  }
+});
+
+test('insight lines show effect, n, period, quality and alternatives', () => {
+  expect(
+    insightLines({ effect: '40 min less sleep (95% interval 15–65 min)', n: 12, period: 'last 90 days', quality: 'fair', alternatives: 'late training' }),
+  ).toEqual([
+    '40 min less sleep (95% interval 15–65 min) · n = 12 · last 90 days',
+    'Data quality: fair · Could also be: late training',
+  ]);
 });

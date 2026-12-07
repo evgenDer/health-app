@@ -4,6 +4,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts, moodColors, radius } from '../theme';
 import {
+  insightLines,
   MOOD_LABEL,
   trackPosition,
   type Action,
@@ -16,7 +17,7 @@ import {
 import { Icon, type IconName } from './icons';
 
 // One pose per mood from the Peach design doc. Transparent PNGs, so the card colour shows through.
-// More poses exist in assets/peach-moods/poses for the 15-mood proposal; they're unused until it's approved.
+// The other poses of the 15-mood proposal are added once it's approved.
 export const POSES: Record<MoodKey, number> = {
   happy: require('../../assets/peach-moods/poses/peach-happy.png'),
   calm: require('../../assets/peach-moods/poses/peach-calm.png'),
@@ -176,6 +177,11 @@ export function ListCardView({ list }: { list: ListCard }) {
               <View style={{ flex: 1 }}>
                 <Text style={styles.rowTitle}>{r.title}</Text>
                 <Text style={styles.rowSub}>{r.sub}</Text>
+                {r.insight && insightLines(r.insight).map((l) => (
+                  <Text key={l} style={styles.rowSub}>
+                    {l}
+                  </Text>
+                ))}
               </View>
               {r.trailing?.type === 'check' && (
                 <View accessibilityLabel="Done" style={styles.check}>

@@ -1,6 +1,13 @@
+import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 
 import { colors, fonts, radius } from '../theme';
+
+/** Back, or Home when the screen was opened first (deep link, web reload). */
+export function goBack() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/');
+}
 
 export function PrimaryButton({
   label,

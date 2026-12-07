@@ -1,8 +1,7 @@
-import { router } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Card, PrimaryButton, TextButton } from '../components/ui';
+import { Card, goBack, PrimaryButton, TextButton } from '../components/ui';
 import { IMPORTED_SIGNALS } from '../onboarding/content';
 import { colors, fonts, radius } from '../theme';
 
@@ -14,7 +13,7 @@ export default function HealthData() {
         <View style={styles.banner}>
           <SafeAreaView edges={['top']}>
             <View style={styles.back}>
-              <TextButton label="‹ Back" color={colors.white} onPress={() => router.back()} />
+              <TextButton label="‹ Back" color={colors.white} onPress={goBack} />
             </View>
             <Text style={styles.h1}>Your health data</Text>
             <Text style={styles.bannerSub}>Everything from your phone in one place</Text>
