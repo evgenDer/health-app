@@ -26,6 +26,7 @@ A personal health-and-work app: Python core and API, Expo app, Postgres. This fi
 - Calendar: metadata only. Never store or send event titles or descriptions to a model.
 - Timestamps in UTC; daily features in `Europe/Warsaw`; a sleep night belongs to the wake date; missing data is NaN, never 0.
 - Tests use fake LLM clients. CI never calls a paid API except manual judge runs.
+- Code review by Claude runs on my Claude subscription, never an API key: the GitHub workflow `.github/workflows/claude-review.yml` only on PRs labelled `ready-for-review` (secret `CLAUDE_CODE_OAUTH_TOKEN`), and the local push hook (`make hooks`) on my own `claude` login.
 
 ## Rules for you, the coding agent, about my data
 - **Never open, read, print or summarize files in `data/`, `models/`, `*.env`, `token.json` or any real export** unless I explicitly ask in that message. Use fixtures and synthetic data instead.
