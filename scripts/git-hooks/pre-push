@@ -1,0 +1,19 @@
+#!/bin/sh
+# After each push of a branch that has an open PR, a local Claude review runs in the background
+# and posts its findings as a PR comment. Uses your own `claude` login: no API key.
+# Install once with `make hooks`. Skip a single push with: CLAUDE_REVIEW=0 git push
+[ "${CLAUDE_REVIEW:-1}" = "0" ] && exit 0
+command -v claude >/dev/null 2>&1 || exit 0
+command -v gh >/dev/null 2>&1 || exit 0
+
+root=$(git rev-parse --show-toplevel)
+log="$(git rev-parse --absolute-git-dir)/claude-review.log"
+zero=0000000000000000000000000000000000000000
+
+while read -r local_ref local_sha _remote_ref _remote_sha; do
+  case "$local_ref" in refs/heads/*) ;; *) continue ;; esac
+  [ "$local_sha" = "$zero" ] && continue # branch deletion
+  branch=${local_ref#refs/heads/}
+  nohup "$root/scripts/claude-review.sh" "$branch" "$local_sha" >>"$log" 2>&1 </dev/null &
+done
+exit 0

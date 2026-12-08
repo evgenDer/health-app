@@ -1,5 +1,5 @@
 # One-word commands for the local stack. `make help` lists them.
-.PHONY: help env up down logs db api web dev test psql
+.PHONY: help env up down logs db api web dev test psql hooks
 
 help: ## list commands
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-6s %s\n", $$1, $$2}'
@@ -38,3 +38,7 @@ test: ## Python and mobile tests
 
 psql: ## SQL shell in the db container
 	docker compose exec db sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
+
+hooks: ## turn on the local Claude review after each push (scripts/git-hooks)
+	git config core.hooksPath scripts/git-hooks
+	@echo "Claude reviews pushed branches with an open PR; log in .git/claude-review.log"

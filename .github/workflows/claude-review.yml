@@ -1,0 +1,50 @@
+# Claude reviews a PR when it gets the `ready-for-review` label, and again on every push while the label is on.
+# Auth: your Claude subscription token (run `claude setup-token`, save it as the repo secret
+# CLAUDE_CODE_OAUTH_TOKEN). No API key.
+name: Claude review
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: >-
+      (github.event.action == 'labeled' && github.event.label.name == 'ready-for-review') ||
+      (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'ready-for-review'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
+          plugins: "code-review@claude-plugins-official"
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request with the code-review plugin's approach: read the diff
+            (`gh pr diff`), look for real bugs (wrong logic, crashes, edge cases, removed guards,
+            broken callers) and for clear breaks of the rules in CLAUDE.md, quoting the rule.
+            Skip style preferences.
+
+            Post each finding as an inline comment on its line, with confirmed: true. Then post one
+            short summary comment on the PR (`gh pr comment`), or "No issues found." if there are none.
+
+            Never open, read or quote files in data/, models/, *.env or token.json, and never
+            paste health values into a comment.
+          claude_args: |
+            --permission-mode default
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Read,Grep,Glob"
