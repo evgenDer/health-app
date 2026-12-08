@@ -14,6 +14,7 @@ A personal health-and-work app: Python core and API, Expo app, Postgres. This fi
 - Models: `AGENT_MODEL = "claude-sonnet-5-5"`, `CHEAP_MODEL = "claude-haiku-5-5"` in `src/healthapp/config.py`
 - Database: Postgres 17 in Docker Compose. Start: `docker compose up -d db`. Migrate: `uv run alembic upgrade head`. Connection strings `DATABASE_URL`, `TEST_DATABASE_URL`, `AGENT_DATABASE_URL` live in `.env` (never committed). The agent uses the read-only role `agent_ro`.
 - Local stack: `make env` once (creates `.env` from `.env.example`), then `make up` runs db + api + Expo web in Docker (api http://localhost:8000/health, web http://localhost:8081), or `make dev` runs db in Docker and api + Expo on the Mac (fastest reload, Expo Go on the phone). `make help` lists the rest. Ports bind to 127.0.0.1 only.
+- Checks: `make check` runs every CI check (`scripts/check.sh`). `make hooks` once per clone turns on the pre-push hook that runs it; don't skip it with `--no-verify`.
 - API: FastAPI in `src/healthapp/api/` (the API the Expo app calls); only `/health` and `/healthz` so far, endpoints come with their features.
 
 ## Rules for the product

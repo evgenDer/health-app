@@ -1,11 +1,15 @@
 # One-word commands for the local stack. `make help` lists them.
-.PHONY: help env up down logs db api web dev test psql
+.PHONY: help env hooks up down logs db api web dev test check psql
 
 help: ## list commands
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-6s %s\n", $$1, $$2}'
 
 env: ## create .env from .env.example (once)
 	@test -f .env || (cp .env.example .env && echo "created .env: set POSTGRES_PASSWORD and the URLs")
+
+hooks: ## run the CI checks before every git push (once)
+	git config core.hooksPath .githooks
+	@echo "pre-push hook on: runs scripts/check.sh"
 
 up: env ## db + api + Expo web, all in Docker
 	docker compose up -d --build --wait db api
@@ -35,6 +39,9 @@ dev: db ## db in Docker, then API and Expo on the Mac in one terminal
 test: ## Python and mobile tests
 	uv run pytest -q
 	npm --prefix mobile test -- --watchAll=false
+
+check: ## all CI checks: ruff, pytest, evals, tsc, expo lint, jest
+	scripts/check.sh
 
 psql: ## SQL shell in the db container
 	docker compose exec db sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
