@@ -7,14 +7,14 @@ from healthapp.store import Event
 
 
 def _event(**kw) -> Event:
-    args = dict(
-        type="sleep",
-        ts_start=datetime(2026, 12, 1, 22, 0, tzinfo=UTC),
-        ts_end=None,
-        source="watch",
-        value=None,
-        unit=None,
-    )
+    args = {
+        "type": "sleep",
+        "ts_start": datetime(2026, 12, 1, 22, 0, tzinfo=UTC),
+        "ts_end": None,
+        "source": "watch",
+        "value": None,
+        "unit": None,
+    }
     return Event(**(args | kw))
 
 
