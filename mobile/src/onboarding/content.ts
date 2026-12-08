@@ -30,6 +30,36 @@ export const IMPORTED_SIGNALS: readonly string[] = [
   'Wrist temperature',
 ];
 
+// My data sources, listed on the Me screen. A new source is one more entry here.
+// Statuses stay honest: nothing is imported until the parsers and the event store exist.
+export type Source = {
+  key: string;
+  icon: string;
+  title: string;
+  sub: string;
+  status: string;
+  href: '/health-data' | '/calendar';
+};
+
+export const SOURCES: readonly Source[] = [
+  {
+    key: 'apple_health',
+    icon: '🍎',
+    title: 'Apple Health',
+    sub: 'Sleep, steps, heart rate and more',
+    status: 'Not connected',
+    href: '/health-data',
+  },
+  {
+    key: 'calendar',
+    icon: '📅',
+    title: 'Calendar',
+    sub: 'Meeting times only, never titles',
+    status: 'Not imported',
+    href: '/calendar',
+  },
+];
+
 // F2 · Calendar import. KEPT mirrors what the Python ICS parser stores: times plus the four meta
 // fields (attendees, response, all_day, event_id). A test pins the exact list, so the screen and the
 // parser can't drift apart.

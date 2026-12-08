@@ -16,7 +16,7 @@ export const MOOD_LABEL: Record<MoodKey, string> = {
   curious: 'Peach is curious',
 };
 
-export type Action = { label: string; href?: '/health-data' | '/calendar' | '/welcome' };
+export type Action = { label: string; href?: '/' | '/health-data' | '/calendar' | '/me' | '/welcome' };
 
 export type Tile =
   | { kind: 'sleep'; value: string; bars: number[]; note: string }
@@ -89,7 +89,7 @@ export const HOME: Record<MoodKey, HomeContent> = {
           icon: 'areas',
           title: 'What to keep an eye on',
           sub: 'Sleep, cycle, caffeine, training…',
-          trailing: { type: 'chip', label: 'Pick', href: '/welcome' },
+          trailing: { type: 'chip', label: 'Pick', href: '/me' },
         },
       ],
     },

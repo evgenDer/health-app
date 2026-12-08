@@ -209,10 +209,10 @@ export function ListCardView({ list }: { list: ListCard }) {
 }
 
 const TABS: { key: string; label: string; icon: IconName; href?: Action['href'] }[] = [
-  { key: 'home', label: 'Home', icon: 'home' },
+  { key: 'home', label: 'Home', icon: 'home', href: '/' },
   { key: 'sleep', label: 'Sleep', icon: 'moon' },
   { key: 'food', label: 'Food', icon: 'apple' },
-  { key: 'me', label: 'Me', icon: 'me', href: '/health-data' },
+  { key: 'me', label: 'Me', icon: 'me', href: '/me' },
 ];
 
 export function BottomBar({ active = 'home' }: { active?: string }) {

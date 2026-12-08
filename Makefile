@@ -1,5 +1,5 @@
 # One-word commands for the local stack. `make help` lists them.
-.PHONY: help env up down logs db api web dev test psql
+.PHONY: help env up down logs db migrate api web dev test psql
 
 help: ## list commands
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-6s %s\n", $$1, $$2}'
@@ -22,6 +22,10 @@ logs: ## follow logs of all services
 db: env ## only Postgres in Docker
 	docker compose up -d --wait db
 
+migrate: db ## apply database migrations to health and health_test
+	uv run --env-file .env alembic upgrade head
+	set -a && . ./.env && set +a && DATABASE_URL="$$TEST_DATABASE_URL" uv run alembic upgrade head
+
 api: db ## API on the Mac, reloads on save
 	uv run --env-file .env uvicorn healthapp.api.app:app --reload --port 8000
 
@@ -33,7 +37,7 @@ dev: db ## db in Docker, then API and Expo on the Mac in one terminal
 	cd mobile && npx expo start
 
 test: ## Python and mobile tests
-	uv run pytest -q
+	uv run --env-file .env pytest -q
 	npm --prefix mobile test -- --watchAll=false
 
 psql: ## SQL shell in the db container
