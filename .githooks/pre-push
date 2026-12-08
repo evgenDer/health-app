@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Runs the CI checks before anything leaves this machine.
+# Skip once with `git push --no-verify` (only when you know why).
+exec "$(git rev-parse --show-toplevel)/scripts/check.sh"
