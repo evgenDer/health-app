@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SourceCard } from '../components/SourceCard';
 import { Card, goBack, PrimaryButton, TextButton } from '../components/ui';
 import { IMPORTED_SIGNALS } from '../onboarding/content';
 import { colors, fonts, radius } from '../theme';
@@ -52,23 +53,6 @@ export default function HealthData() {
   );
 }
 
-function SourceCard({ icon, title, sub, badge }: { icon: string; title: string; sub: string; badge: string }) {
-  return (
-    <Card style={styles.source}>
-      <View style={styles.sourceIcon}>
-        <Text style={{ fontSize: 22 }}>{icon}</Text>
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text style={styles.sourceTitle}>{title}</Text>
-        <Text style={styles.sourceSub}>{sub}</Text>
-      </View>
-      <View style={styles.badge}>
-        <Text style={styles.badgeText}>{badge}</Text>
-      </View>
-    </Card>
-  );
-}
-
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream },
   scroll: { paddingBottom: 24 },
@@ -92,19 +76,6 @@ const styles = StyleSheet.create({
   },
   pillText: { color: colors.white, fontFamily: fonts.bold, fontSize: 13 },
   body: { padding: 16, gap: 12 },
-  source: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  sourceIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 14,
-    backgroundColor: colors.sage,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  sourceTitle: { color: colors.brown, fontFamily: fonts.bold, fontSize: 17 },
-  sourceSub: { color: colors.muted, fontFamily: fonts.regular, fontSize: 14, marginTop: 2 },
-  badge: { backgroundColor: colors.line, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
-  badgeText: { color: colors.muted, fontFamily: fonts.bold, fontSize: 12 },
   listTitle: { color: colors.brown, fontFamily: fonts.bold, fontSize: 18, marginBottom: 6 },
   row: {
     flexDirection: 'row',

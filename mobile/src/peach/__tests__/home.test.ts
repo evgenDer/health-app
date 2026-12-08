@@ -28,6 +28,13 @@ test('curious offers the Apple Health import', () => {
   expect(HOME.curious.action.href).toBe('/health-data');
 });
 
+test('curious lists the calendar import under Get started', () => {
+  const list = HOME.curious.list;
+  if (list.kind !== 'rows') throw new Error('expected a rows card');
+  const row = list.rows.find((r) => r.title === 'Calendar');
+  expect(row?.trailing).toEqual({ type: 'chip', label: 'Import', href: '/calendar' });
+});
+
 test('no screen copy prescribes training, caffeine, supplements or medication', () => {
   const all = JSON.stringify(HOME).toLowerCase();
   for (const banned of ['skip the', 'you should', 'take ', 'medication', 'dose', 'recovery']) {

@@ -30,6 +30,24 @@ export const IMPORTED_SIGNALS: readonly string[] = [
   'Wrist temperature',
 ];
 
+// F2 · Calendar import. KEPT mirrors what the Python ICS parser stores: times plus the four meta
+// fields (attendees, response, all_day, event_id). A test pins the exact list, so the screen and the
+// parser can't drift apart.
+export const CALENDAR_KEPT: readonly string[] = [
+  'Start and end time',
+  'Number of people',
+  'Your response',
+  'All-day or not',
+  'Event ID',
+];
+
+export const CALENDAR_NEVER_KEPT: readonly string[] = [
+  'Titles',
+  'Descriptions',
+  'Locations',
+  "People's names and emails",
+];
+
 export function continueLabel(nSelected: number): string {
   return nSelected > 0 ? `Continue with ${nSelected}` : 'Continue';
 }
