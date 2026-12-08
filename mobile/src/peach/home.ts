@@ -16,7 +16,7 @@ export const MOOD_LABEL: Record<MoodKey, string> = {
   curious: 'Peach is curious',
 };
 
-export type Action = { label: string; href?: '/health-data' | '/welcome' };
+export type Action = { label: string; href?: '/health-data' | '/calendar' | '/welcome' };
 
 export type Tile =
   | { kind: 'sleep'; value: string; bars: number[]; note: string }
@@ -34,7 +34,7 @@ export type Insight = {
 };
 
 export type Row = {
-  icon: 'steps' | 'coffee' | 'moon' | 'import' | 'bell' | 'areas';
+  icon: 'steps' | 'coffee' | 'moon' | 'import' | 'calendar' | 'bell' | 'areas';
   title: string;
   sub: string;
   insight?: Insight;
@@ -78,6 +78,12 @@ export const HOME: Record<MoodKey, HomeContent> = {
           title: 'Apple Health export',
           sub: 'Your full history from export.xml',
           trailing: { type: 'chip', label: 'Import', href: '/health-data' },
+        },
+        {
+          icon: 'calendar',
+          title: 'Calendar',
+          sub: 'Meeting times only, never titles',
+          trailing: { type: 'chip', label: 'Import', href: '/calendar' },
         },
         {
           icon: 'areas',

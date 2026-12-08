@@ -142,6 +142,7 @@ const ROW_ICON: Record<Row['icon'], { name: IconName; color: string; bg: string 
   coffee: { name: 'coffee', color: colors.primary, bg: colors.sandLight },
   moon: { name: 'moon', color: colors.lilac, bg: colors.lilacLight },
   import: { name: 'import', color: colors.primary, bg: colors.sandLight },
+  calendar: { name: 'calendar', color: colors.primary, bg: colors.sandLight },
   bell: { name: 'bell', color: colors.primary, bg: colors.sandLight },
   areas: { name: 'areas', color: colors.lilac, bg: colors.lilacLight },
 };
