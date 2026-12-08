@@ -31,3 +31,9 @@ test('each mood shows its own Peach pose', async () => {
     expect(screen.getByTestId(`peach-pose-${mood}`)).toBeTruthy();
   }
 });
+
+test('the Me tab opens the Me screen', async () => {
+  await render(<Home preview={false} />);
+  await fireEvent.press(screen.getByLabelText('Me'));
+  expect(router.push).toHaveBeenCalledWith('/me');
+});

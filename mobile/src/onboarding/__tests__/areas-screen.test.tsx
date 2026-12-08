@@ -7,6 +7,10 @@ import { AreasProvider } from '../AreasContext';
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: jest.fn() },
 }));
+jest.mock('../../api/client', () => ({
+  getAreas: jest.fn().mockResolvedValue([]),
+  putAreas: jest.fn().mockResolvedValue([]),
+}));
 
 test('picking areas updates the continue button', async () => {
   await render(

@@ -18,3 +18,29 @@ def database_url() -> str:
     if not url:
         raise RuntimeError("DATABASE_URL is not set; copy .env.example to .env")
     return url
+
+
+def sqlalchemy_url(url: str) -> str:
+    """SQLAlchemy needs the driver in the URL: postgresql:// -> postgresql+psycopg:// (psycopg 3)."""
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgresql://")
+    return url
+
+
+# Areas I can ask the app to help with. Same keys as AREAS in mobile/src/onboarding/content.ts;
+# later they map to factors in config/factors.yaml (F29).
+AREA_KEYS = (
+    "sleep",
+    "food",
+    "training",
+    "cycle",
+    "supplements",
+    "stress",
+    "caffeine",
+    "alcohol",
+    "weather",
+    "work",
+    "social",
+    "illness",
+    "test_results",
+)

@@ -35,6 +35,13 @@ test('curious lists the calendar import under Get started', () => {
   expect(row?.trailing).toEqual({ type: 'chip', label: 'Import', href: '/calendar' });
 });
 
+test('picking what to keep an eye on opens Me, not onboarding again', () => {
+  const list = HOME.curious.list;
+  if (list.kind !== 'rows') throw new Error('expected a rows card');
+  const row = list.rows.find((r) => r.title === 'What to keep an eye on');
+  expect(row?.trailing).toEqual({ type: 'chip', label: 'Pick', href: '/me' });
+});
+
 test('no screen copy prescribes training, caffeine, supplements or medication', () => {
   const all = JSON.stringify(HOME).toLowerCase();
   for (const banned of ['skip the', 'you should', 'take ', 'medication', 'dose', 'recovery']) {

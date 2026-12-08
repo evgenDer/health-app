@@ -1,4 +1,4 @@
-import { AREAS, CALENDAR_KEPT, CALENDAR_NEVER_KEPT, continueLabel, toggle } from '../content';
+import { AREAS, CALENDAR_KEPT, CALENDAR_NEVER_KEPT, continueLabel, SOURCES, toggle } from '../content';
 
 test('continue label counts the selection', () => {
   expect(continueLabel(0)).toBe('Continue');
@@ -31,4 +31,19 @@ test('calendar keeps metadata only', () => {
   expect(CALENDAR_NEVER_KEPT).toEqual(
     expect.arrayContaining(['Titles', 'Descriptions', 'Locations', "People's names and emails"]),
   );
+});
+
+// The server accepts only these keys (AREA_KEYS in src/healthapp/config.py); keep both lists equal.
+test('area keys match the server list', () => {
+  expect(AREAS.map((a) => a.key)).toEqual([
+    'sleep', 'food', 'training', 'cycle', 'supplements', 'stress', 'caffeine',
+    'alcohol', 'weather', 'work', 'social', 'illness', 'test_results',
+  ]);
+});
+
+test('every data source opens its own screen', () => {
+  expect(SOURCES.map((s) => [s.key, s.href])).toEqual([
+    ['apple_health', '/health-data'],
+    ['calendar', '/calendar'],
+  ]);
 });
